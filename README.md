@@ -71,10 +71,10 @@
 
 ```mermaid
 flowchart LR
-    U["用户目标 / 目录路径"] --> S["本地只读扫描器 (Rust + jwalk/rayon)"]
-    S -->|"仅脱敏路径与体积统计<br/>绝不上传文件内容"| AI["双模型 AI 引擎<br/>百炼决策模型 + DeepSeek / 本地 Ollama"]
-    AI -->|"Forced Function Calling<br/>+ 自动纠错重试"| G["Rust SafetyGuard 确定性守卫<br/>(硬性一票否决系统目录与白名单)"]
-    G -->|"结构化安全方案"| UI["一键联动执行<br/>空间分析 / 无损搬家 / 回收站清理 / 查重"]
+    U["用户目标 / 目录路径"] --> S["本地只读扫描器 - Rust"]
+    S -->|"仅脱敏路径统计，绝不上传文件内容"| AI["双模型 AI 引擎 - 百炼 / DeepSeek / Ollama"]
+    AI -->|"Forced Function Calling + 自动纠错"| G["Rust SafetyGuard 确定性守卫 - 一票否决"]
+    G -->|"结构化安全方案"| UI["一键联动执行 - 分析 / 搬家 / 清理 / 查重"]
 ```
 
 ---

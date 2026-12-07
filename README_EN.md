@@ -63,10 +63,10 @@ Recorded from the desktop app at 1280 × 860, 12 fps (Chinese UI). Focuses on th
 
 ```mermaid
 flowchart LR
-    U["User Goal / Folder Path"] --> S["Local Read-Only Scanner (Rust + jwalk/rayon)"]
-    S -->|"Sanitized path & size metadata only<br/>Never reads file contents"| AI["Dual-Model AI Engine<br/>Decision Model + DeepSeek / Local Ollama"]
-    AI -->|"Forced Function Calling<br/>+ Self-Correction Retry"| G["Deterministic Rust SafetyGuard<br/>(Hard veto on OS dirs & whitelist)"]
-    G -->|"Actionable Safe Plan"| UI["One-Click Handoff<br/>Analyzer / Junction Migrator / Recycle Bin / Duplicates"]
+    U["User Goal / Folder Path"] --> S["Local Read-Only Scanner - Rust"]
+    S -->|"Sanitized metadata only, never file contents"| AI["Dual-Model AI Engine - Decision / DeepSeek / Ollama"]
+    AI -->|"Forced Function Calling + Self-Correction"| G["Deterministic Rust SafetyGuard - Hard Veto"]
+    G -->|"Actionable Safe Plan"| UI["One-Click Handoff - Analyzer / Migrator / Cleaner"]
 ```
 
 ---
