@@ -1,0 +1,29 @@
+[package]
+name = "cleaner-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core scanning, safety guard, disk analysis, and cleanup engine for Windows C: drive cleaner"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jwalk = "0.8"
+rayon = "1.10"
+trash = "5.2"
+sysinfo = "0.33"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile = "3"

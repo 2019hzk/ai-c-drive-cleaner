@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/
+release/
+
+# Local environment scripts, secrets & logs
+start-dev.ps1
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
